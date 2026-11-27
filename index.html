@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Wedding Invitation</title>
+  <meta property="og:title" content="You're invited 💌" />
+  <meta name="theme-color" content="#5A0F1B" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Nunito:wght@600;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Cover: tap to open (also starts the music) -->
+  <div id="cover" class="cover">
+    <div class="cover-card">
+      <div class="seal"><span id="seal-initials"></span></div>
+      <p class="shubh">॥ शुभ विवाह ॥</p>
+      <h1 class="cover-names" id="cover-names"></h1>
+      <p class="tap">tap to open</p>
+    </div>
+  </div>
+
+  <div class="petals" aria-hidden="true"></div>
+  <button id="music-btn" class="music-btn" hidden aria-label="Play or pause music">♪</button>
+
+  <main id="card" class="card">
+    <div class="toran" aria-hidden="true"></div>
+
+    <!-- Hero -->
+    <section class="hero reveal">
+      <p class="shloka">वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ ।<br />निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥</p>
+      <div class="monogram" id="monogram"></div>
+      <p class="eyebrow">The wedding invitation of</p>
+      <h1 class="names"><span id="groom"></span><span class="amp">&amp;</span><span id="bride"></span></h1>
+      <p class="invite" id="invite"></p>
+      <div class="parents"><p id="groom-parents"></p><p id="bride-parents"></p></div>
+      <div class="divider">❖</div>
+    </section>
+
+    <!-- Save the date: scratch card -->
+    <section class="reveal">
+      <h2>Save the <em>Date</em></h2>
+      <p class="hint">Scratch to reveal</p>
+      <div class="scratch">
+        <div class="scratch-date" id="scratch-date"></div>
+        <canvas id="scratch-canvas"></canvas>
+      </div>
+      <div class="countdown" id="countdown" hidden>
+        <div><b id="cd-d">0</b><span>Days</span></div>
+        <div><b id="cd-h">0</b><span>Hours</span></div>
+        <div><b id="cd-m">0</b><span>Mins</span></div>
+        <div><b id="cd-s">0</b><span>Secs</span></div>
+      </div>
+    </section>
+
+    <!-- Story -->
+    <section class="reveal" id="story-section">
+      <h2>Our <em>Story</em></h2>
+      <ol class="story" id="story"></ol>
+    </section>
+
+    <!-- Events -->
+    <section class="reveal">
+      <h2>The <em>Celebrations</em></h2>
+      <div class="events" id="events"></div>
+    </section>
+
+    <!-- Gallery -->
+    <section class="reveal" id="gallery-section">
+      <h2>Our <em>Moments</em></h2>
+      <div class="gallery" id="gallery"></div>
+    </section>
+
+    <!-- Venue -->
+    <section class="reveal">
+      <h2>The <em>Venue</em></h2>
+      <div class="venue">
+        <p class="venue-name" id="venue"></p>
+        <p id="city"></p>
+        <a class="btn" id="maps" target="_blank" rel="noopener">📍 Get Directions</a>
+      </div>
+    </section>
+
+    <!-- RSVP -->
+    <section class="reveal">
+      <h2>Will you <em>join us?</em></h2>
+      <form class="rsvp" id="rsvp">
+        <label>Your name<input name="name" required /></label>
+        <label>Number of guests<input name="guests" type="number" min="1" value="1" required /></label>
+        <fieldset id="rsvp-events"><legend>Attending</legend></fieldset>
+        <button class="btn" type="submit">Send RSVP on WhatsApp</button>
+      </form>
+    </section>
+
+    <footer class="reveal">
+      <p class="footer-names" id="footer-names"></p>
+      <p class="hashtag" id="hashtag"></p>
+      <p class="thanks">Thank you for being part of our celebration</p>
+    </footer>
+  </main>
+
+  <audio id="music" loop preload="none"></audio>
+  <script src="config.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
