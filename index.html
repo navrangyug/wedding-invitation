@@ -2,20 +2,139 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Wedding Invitation</title>
+  <meta name="description" content="You're invited — wedding invitation" />
   <meta property="og:title" content="You're invited 💌" />
-  <meta name="theme-color" content="#5A0F1B" />
+  <meta name="theme-color" content="#4E0E1E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Nunito:wght@600;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@400;500;600&family=Noto+Serif+Devanagari:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
+
+  <!-- ===== Decorative artwork library (reused via <use>) ===== -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <!-- marigold flower -->
+      <g id="marigold">
+        <g fill="#C9892B">
+          <circle cx="0" cy="-7" r="5"/>
+          <circle cx="0" cy="-7" r="5" transform="rotate(45)"/>
+          <circle cx="0" cy="-7" r="5" transform="rotate(90)"/>
+          <circle cx="0" cy="-7" r="5" transform="rotate(135)"/>
+          <circle cx="0" cy="-7" r="5" transform="rotate(180)"/>
+          <circle cx="0" cy="-7" r="5" transform="rotate(225)"/>
+          <circle cx="0" cy="-7" r="5" transform="rotate(270)"/>
+          <circle cx="0" cy="-7" r="5" transform="rotate(315)"/>
+        </g>
+        <circle r="6" fill="#EFBE5C"/>
+        <circle r="2.6" fill="#8A5A12"/>
+      </g>
+
+      <!-- mango leaf, pointing downward -->
+      <path id="leaf" d="M0,0 C-11,12 -9,30 0,42 C9,30 11,12 0,0 Z" fill="#3F6B4A"/>
+
+      <!-- brass bell -->
+      <g id="bell">
+        <path d="M-6,0 Q-6,-9 0,-9 Q6,-9 6,0 L8,6 L-8,6 Z" fill="#C9A45F"/>
+        <path d="M-8,6 L8,6" stroke="#8A5A12" stroke-width="1.2"/>
+        <circle cy="9" r="2" fill="#8A5A12"/>
+      </g>
+
+      <!-- paisley motif -->
+      <path id="paisley" d="M15,3 C24,5 27,13 22,20 C19,24 12,26 9,22 C6,18 9,13 13,14 C16,15 16,19 13,20" fill="none" stroke="#B8914D" stroke-width="1.4" stroke-linecap="round"/>
+
+      <!-- brass diya -->
+      <symbol id="diya" viewBox="0 0 40 40">
+        <path d="M5,25 Q20,36 35,25 Q31,31 20,32 Q9,31 5,25 Z" fill="#B8914D"/>
+        <path d="M13,31 L27,31 L25,35 L15,35 Z" fill="#8A5A12"/>
+        <path class="flame" d="M20,6 Q25,13 20,22 Q15,13 20,6 Z" fill="#F6DD9A"/>
+      </symbol>
+
+      <!-- toran artwork: mango-leaf garland, marigolds and bells -->
+      <symbol id="toran-art" viewBox="0 0 600 120">
+        <path d="M0,30 Q300,95 600,30" stroke="#C9A45F" stroke-width="1.6" fill="none"/>
+        <!-- mango leaves (mirrored) -->
+        <use href="#leaf" transform="translate(40,38) rotate(-14) scale(.9)"/>
+        <use href="#leaf" transform="translate(80,45) rotate(-14) scale(.9)"/>
+        <use href="#leaf" transform="translate(120,51) rotate(-14) scale(.9)"/>
+        <use href="#leaf" transform="translate(160,55) rotate(-14) scale(.9)"/>
+        <use href="#leaf" transform="translate(200,59) rotate(-14) scale(.9)"/>
+        <use href="#leaf" transform="translate(240,61) rotate(-14) scale(.9)"/>
+        <use href="#leaf" transform="translate(560,38) rotate(14) scale(.9)"/>
+        <use href="#leaf" transform="translate(520,45) rotate(14) scale(.9)"/>
+        <use href="#leaf" transform="translate(480,51) rotate(14) scale(.9)"/>
+        <use href="#leaf" transform="translate(440,55) rotate(14) scale(.9)"/>
+        <use href="#leaf" transform="translate(400,59) rotate(14) scale(.9)"/>
+        <use href="#leaf" transform="translate(360,61) rotate(14) scale(.9)"/>
+        <!-- marigolds (mirrored) -->
+        <use href="#marigold" transform="translate(60,47) scale(.62)"/>
+        <use href="#marigold" transform="translate(100,54) scale(.66)"/>
+        <use href="#marigold" transform="translate(140,59) scale(.7)"/>
+        <use href="#marigold" transform="translate(180,63) scale(.72)"/>
+        <use href="#marigold" transform="translate(220,66) scale(.72)"/>
+        <use href="#marigold" transform="translate(260,68) scale(.72)"/>
+        <use href="#marigold" transform="translate(540,47) scale(.62)"/>
+        <use href="#marigold" transform="translate(500,54) scale(.66)"/>
+        <use href="#marigold" transform="translate(460,59) scale(.7)"/>
+        <use href="#marigold" transform="translate(420,63) scale(.72)"/>
+        <use href="#marigold" transform="translate(380,66) scale(.72)"/>
+        <use href="#marigold" transform="translate(340,68) scale(.72)"/>
+        <!-- centre marigold -->
+        <use href="#marigold" transform="translate(300,74) scale(1.05)"/>
+        <!-- hanging bells -->
+        <use href="#bell" class="bell" transform="translate(150,78) scale(.9)"/>
+        <use href="#bell" class="bell" transform="translate(240,86) scale(.9)"/>
+        <use href="#bell" class="bell" transform="translate(360,86) scale(.9)"/>
+        <use href="#bell" class="bell" transform="translate(450,78) scale(.9)"/>
+      </symbol>
+
+      <!-- floral swag for hero and footer -->
+      <symbol id="swag" viewBox="0 0 400 50">
+        <path d="M0,8 Q200,50 400,8" stroke="#B8914D" stroke-width="1.2" fill="none"/>
+        <use href="#marigold" transform="translate(50,17) scale(.4)"/>
+        <use href="#marigold" transform="translate(90,23) scale(.42)"/>
+        <use href="#marigold" transform="translate(130,26) scale(.44)"/>
+        <use href="#marigold" transform="translate(170,28) scale(.46)"/>
+        <use href="#marigold" transform="translate(210,29) scale(.46)"/>
+        <use href="#marigold" transform="translate(250,28) scale(.46)"/>
+        <use href="#marigold" transform="translate(290,25) scale(.44)"/>
+        <use href="#marigold" transform="translate(330,20) scale(.42)"/>
+        <use href="#marigold" transform="translate(370,14) scale(.4)"/>
+      </symbol>
+
+      <!-- section ornament: rule with centre marigold -->
+      <symbol id="sec-rule" viewBox="0 0 120 20">
+        <path d="M4,10 L48,10" stroke="#B8914D" stroke-width="1"/>
+        <path d="M72,10 L116,10" stroke="#B8914D" stroke-width="1"/>
+        <use href="#marigold" transform="translate(60,10) scale(.2)"/>
+      </symbol>
+
+      <!-- mandap arch frame behind the monogram -->
+      <symbol id="mandap" viewBox="0 0 300 300">
+        <path d="M34,300 L34,130 Q34,18 150,8 Q266,18 266,130 L266,300" stroke="#C9A45F" stroke-width="1.2" fill="none" opacity=".75"/>
+        <path d="M50,300 L50,134 Q50,36 150,26 Q250,36 250,134 L250,300" stroke="#C9A45F" stroke-width=".7" fill="none" opacity=".45"/>
+        <path d="M34,130 Q150,150 266,130" stroke="#C9A45F" stroke-width=".9" fill="none" opacity=".5"/>
+        <use href="#marigold" transform="translate(150,8) scale(.55)"/>
+        <use href="#marigold" transform="translate(34,130) scale(.42)"/>
+        <use href="#marigold" transform="translate(266,130) scale(.42)"/>
+      </symbol>
+    </defs>
+  </svg>
+
   <!-- Cover: tap to open (also starts the music) -->
-  <div id="cover" class="cover">
+  <div id="cover" class="cover" role="button" tabindex="0" aria-label="Open invitation">
+    <div class="cover-toran deco" aria-hidden="true">
+      <svg viewBox="0 0 600 120" preserveAspectRatio="xMidYMin meet"><use href="#toran-art"/></svg>
+    </div>
     <div class="cover-card">
-      <div class="seal"><span id="seal-initials"></span></div>
+      <div class="seal-row">
+        <svg class="diya deco" viewBox="0 0 40 40" aria-hidden="true"><use href="#diya"/></svg>
+        <div class="seal"><span id="seal-initials"></span></div>
+        <svg class="diya deco" viewBox="0 0 40 40" aria-hidden="true"><use href="#diya"/></svg>
+      </div>
       <p class="shubh">॥ शुभ विवाह ॥</p>
       <h1 class="cover-names" id="cover-names"></h1>
       <p class="tap">tap to open</p>
@@ -26,26 +145,37 @@
   <button id="music-btn" class="music-btn" hidden aria-label="Play or pause music">♪</button>
 
   <main id="card" class="card">
-    <div class="toran" aria-hidden="true"></div>
+    <div class="toran" aria-hidden="true">
+      <svg viewBox="0 0 600 120" preserveAspectRatio="xMidYMin meet"><use href="#toran-art"/></svg>
+    </div>
 
     <!-- Hero -->
     <section class="hero reveal">
       <p class="shloka">वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ ।<br />निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥</p>
-      <div class="monogram" id="monogram"></div>
+      <div class="mandap-wrap">
+        <svg class="mandap deco" viewBox="0 0 300 300" aria-hidden="true"><use href="#mandap"/></svg>
+        <div class="monogram" id="monogram"></div>
+        <svg class="diya diya-l deco" viewBox="0 0 40 40" aria-hidden="true"><use href="#diya"/></svg>
+        <svg class="diya diya-r deco" viewBox="0 0 40 40" aria-hidden="true"><use href="#diya"/></svg>
+      </div>
       <p class="eyebrow">The wedding invitation of</p>
       <h1 class="names"><span id="groom"></span><span class="amp">&amp;</span><span id="bride"></span></h1>
       <p class="invite" id="invite"></p>
+      <svg class="swag deco" viewBox="0 0 400 50" aria-hidden="true"><use href="#swag"/></svg>
       <div class="parents"><p id="groom-parents"></p><p id="bride-parents"></p></div>
-      <div class="divider">❖</div>
+      <div class="divider" aria-hidden="true">
+        <svg viewBox="0 0 30 30"><use href="#paisley"/></svg>
+      </div>
     </section>
 
     <!-- Save the date: scratch card -->
     <section class="reveal">
+      <div class="sec-orn deco" aria-hidden="true"><svg viewBox="0 0 120 20"><use href="#sec-rule"/></svg></div>
       <h2>Save the <em>Date</em></h2>
       <p class="hint">Scratch to reveal</p>
       <div class="scratch">
         <div class="scratch-date" id="scratch-date"></div>
-        <canvas id="scratch-canvas"></canvas>
+        <canvas id="scratch-canvas" aria-label="Scratch to reveal the wedding date"></canvas>
       </div>
       <div class="countdown" id="countdown" hidden>
         <div><b id="cd-d">0</b><span>Days</span></div>
@@ -57,24 +187,28 @@
 
     <!-- Story -->
     <section class="reveal" id="story-section">
+      <div class="sec-orn deco" aria-hidden="true"><svg viewBox="0 0 120 20"><use href="#sec-rule"/></svg></div>
       <h2>Our <em>Story</em></h2>
       <ol class="story" id="story"></ol>
     </section>
 
     <!-- Events -->
     <section class="reveal">
+      <div class="sec-orn deco" aria-hidden="true"><svg viewBox="0 0 120 20"><use href="#sec-rule"/></svg></div>
       <h2>The <em>Celebrations</em></h2>
       <div class="events" id="events"></div>
     </section>
 
     <!-- Gallery -->
     <section class="reveal" id="gallery-section">
+      <div class="sec-orn deco" aria-hidden="true"><svg viewBox="0 0 120 20"><use href="#sec-rule"/></svg></div>
       <h2>Our <em>Moments</em></h2>
       <div class="gallery" id="gallery"></div>
     </section>
 
     <!-- Venue -->
     <section class="reveal">
+      <div class="sec-orn deco" aria-hidden="true"><svg viewBox="0 0 120 20"><use href="#sec-rule"/></svg></div>
       <h2>The <em>Venue</em></h2>
       <div class="venue">
         <p class="venue-name" id="venue"></p>
@@ -85,6 +219,7 @@
 
     <!-- RSVP -->
     <section class="reveal">
+      <div class="sec-orn deco" aria-hidden="true"><svg viewBox="0 0 120 20"><use href="#sec-rule"/></svg></div>
       <h2>Will you <em>join us?</em></h2>
       <form class="rsvp" id="rsvp">
         <label>Your name<input name="name" required /></label>
@@ -95,9 +230,15 @@
     </section>
 
     <footer class="reveal">
+      <svg class="swag deco" viewBox="0 0 400 50" aria-hidden="true"><use href="#swag"/></svg>
       <p class="footer-names" id="footer-names"></p>
       <p class="hashtag" id="hashtag"></p>
       <p class="thanks">Thank you for being part of our celebration</p>
+      <div class="footer-diyas deco" aria-hidden="true">
+        <svg class="diya" viewBox="0 0 40 40"><use href="#diya"/></svg>
+        <svg class="diya" viewBox="0 0 40 40"><use href="#diya"/></svg>
+        <svg class="diya" viewBox="0 0 40 40"><use href="#diya"/></svg>
+      </div>
     </footer>
   </main>
 
