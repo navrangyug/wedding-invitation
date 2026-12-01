@@ -22,7 +22,9 @@
   $("venue").textContent = W.venue;
   $("city").textContent = W.city;
   $("maps").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(W.mapsQuery || W.venue);
-  $("monogram").innerHTML = W.coverPhoto ? `<img src="${W.coverPhoto}" alt="${W.groom} and ${W.bride}">` : `<div class="mono">${initials[0]}<span style="font-size:.6em">&amp;</span>${initials[1]}</div>`;
+  $("monogram").innerHTML = W.coverPhoto
+    ? `<img src="${W.coverPhoto}" alt="${W.groom} and ${W.bride}">`
+    : `<div class="mono"><span class="mono-l">${initials[0]}</span><span class="mono-amp">&amp;</span><span class="mono-l">${initials[1]}</span></div>`;
 
   // ---------- story ----------
   if (!W.story || !W.story.length) $("story-section").remove();
@@ -43,7 +45,7 @@
         <p class="when">${fmtDate(e.date, { weekday: "short", day: "numeric", month: "short", year: "numeric" })} · <span style="white-space:nowrap">${fmtDate(e.date, { hour: "numeric", minute: "2-digit" })}</span></p>
         <p class="where">${e.place}</p>${e.note ? `<p class="note">${e.note}</p>` : ""}
       </div>
-      <a class="cal" href="${gcal(e)}" target="_blank" rel="noopener" title="Add to calendar">📅</a>
+      <a class="cal" href="${gcal(e)}" target="_blank" rel="noopener" title="Add to calendar" aria-label="Add ${e.name} to calendar">📅</a>
     </div>`).join("");
 
   // ---------- gallery ----------
@@ -53,8 +55,10 @@
     $("gallery").addEventListener("click", (ev) => {
       if (ev.target.tagName !== "IMG") return;
       const lb = document.createElement("div");
-      lb.className = "lightbox"; lb.innerHTML = `<img src="${ev.target.src}" alt="">`;
-      lb.onclick = () => lb.remove(); document.body.appendChild(lb);
+      lb.className = "lightbox";
+      lb.innerHTML = `<img src="${ev.target.src}" alt="">`;
+      lb.onclick = () => lb.remove();
+      document.body.appendChild(lb);
     });
   }
 
@@ -77,12 +81,12 @@
     const r = cv.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
     cv.width = r.width * dpr; cv.height = r.height * dpr; ctx.scale(dpr, dpr);
     const g = ctx.createLinearGradient(0, 0, r.width, r.height);
-    g.addColorStop(0, "#8A5A12"); g.addColorStop(0.5, "#F3D27A"); g.addColorStop(1, "#B98A2E");
+    g.addColorStop(0, "#A07A3C"); g.addColorStop(0.5, "#D9BC84"); g.addColorStop(1, "#B8914D");
     ctx.fillStyle = g; ctx.fillRect(0, 0, r.width, r.height);
-    ctx.strokeStyle = "rgba(255,255,255,.25)"; ctx.lineWidth = 6;
+    ctx.strokeStyle = "rgba(255,255,255,.18)"; ctx.lineWidth = 6;
     for (let x = -r.height; x < r.width; x += 22) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x + r.height, r.height); ctx.stroke(); }
-    ctx.fillStyle = "#5A0F1B"; ctx.font = "800 22px Nunito, sans-serif"; ctx.textAlign = "center";
-    ctx.fillText("✦ SCRATCH HERE ✦", r.width / 2, r.height / 2 + 8);
+    ctx.fillStyle = "#4E0E1E"; ctx.font = "600 15px Montserrat, sans-serif"; ctx.textAlign = "center";
+    ctx.fillText("SCRATCH HERE", r.width / 2, r.height / 2 + 6);
     ctx.globalCompositeOperation = "destination-out";
   }
   function scratchAt(e) {
@@ -91,6 +95,7 @@
     ctx.beginPath(); ctx.arc(e.clientX - r.left, e.clientY - r.top, 26, 0, Math.PI * 2); ctx.fill();
   }
   function checkDone() {
+    if (revealed) return;
     const d = ctx.getImageData(0, 0, cv.width, cv.height).data;
     let clear = 0; for (let i = 3; i < d.length; i += 64) if (d[i] === 0) clear++;
     if (clear / (d.length / 64) > 0.45) { revealed = true; cv.style.opacity = 0; setTimeout(() => cv.remove(), 700); startCountdown(); burst(40); }
@@ -134,12 +139,19 @@
   audio.onpause = () => btn.classList.remove("playing");
 
   // ---------- open the cover ----------
-  $("cover").addEventListener("click", () => {
-    $("cover").classList.add("open");
+  let petalTimer = null;
+  const cover = $("cover");
+  function openCover() {
+    if (cover.classList.contains("open")) return;
+    cover.classList.add("open");
     document.body.classList.remove("locked");
     if (W.music) audio.play().catch(() => {});
-    paintFoil(); burst(60); setInterval(petal, 900);
-  });
+    paintFoil(); burst(60);
+    petalTimer = setInterval(petal, 900);
+    setTimeout(() => clearInterval(petalTimer), 20000);
+  }
+  cover.addEventListener("click", openCover);
+  cover.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openCover(); } });
 
   // ---------- reveal on scroll ----------
   const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && e.target.classList.add("in")), { threshold: 0.15 });
