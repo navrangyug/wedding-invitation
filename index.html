@@ -19,7 +19,7 @@
     <defs>
       <!-- marigold flower -->
       <g id="marigold">
-        <g fill="#C9892B">
+        <g fill="#E0952E">
           <circle cx="0" cy="-7" r="5"/>
           <circle cx="0" cy="-7" r="5" transform="rotate(45)"/>
           <circle cx="0" cy="-7" r="5" transform="rotate(90)"/>
@@ -29,7 +29,7 @@
           <circle cx="0" cy="-7" r="5" transform="rotate(270)"/>
           <circle cx="0" cy="-7" r="5" transform="rotate(315)"/>
         </g>
-        <circle r="6" fill="#EFBE5C"/>
+        <circle r="6" fill="#F6C75E"/>
         <circle r="2.6" fill="#8A5A12"/>
       </g>
 
@@ -38,24 +38,25 @@
 
       <!-- brass bell -->
       <g id="bell">
-        <path d="M-6,0 Q-6,-9 0,-9 Q6,-9 6,0 L8,6 L-8,6 Z" fill="#C9A45F"/>
+        <path d="M-6,0 Q-6,-9 0,-9 Q6,-9 6,0 L8,6 L-8,6 Z" fill="#D4AF62"/>
         <path d="M-8,6 L8,6" stroke="#8A5A12" stroke-width="1.2"/>
         <circle cy="9" r="2" fill="#8A5A12"/>
       </g>
 
       <!-- paisley motif -->
-      <path id="paisley" d="M15,3 C24,5 27,13 22,20 C19,24 12,26 9,22 C6,18 9,13 13,14 C16,15 16,19 13,20" fill="none" stroke="#B8914D" stroke-width="1.4" stroke-linecap="round"/>
+      <path id="paisley" d="M15,3 C24,5 27,13 22,20 C19,24 12,26 9,22 C6,18 9,13 13,14 C16,15 16,19 13,20" fill="none" stroke="#D4AF62" stroke-width="1.4" stroke-linecap="round"/>
 
       <!-- brass diya -->
       <symbol id="diya" viewBox="0 0 40 40">
-        <path d="M5,25 Q20,36 35,25 Q31,31 20,32 Q9,31 5,25 Z" fill="#B8914D"/>
+        <path d="M5,25 Q20,36 35,25 Q31,31 20,32 Q9,31 5,25 Z" fill="#C9A24E"/>
         <path d="M13,31 L27,31 L25,35 L15,35 Z" fill="#8A5A12"/>
-        <path class="flame" d="M20,6 Q25,13 20,22 Q15,13 20,6 Z" fill="#F6DD9A"/>
+        <path class="flame" d="M20,6 Q25,13 20,22 Q15,13 20,6 Z" fill="#FFF0BA"/>
       </symbol>
 
       <!-- toran artwork: mango-leaf garland, marigolds and bells -->
       <symbol id="toran-art" viewBox="0 0 600 120">
-        <path d="M0,30 Q300,95 600,30" stroke="#C9A45F" stroke-width="1.6" fill="none"/>
+        <path d="M0,30 Q300,95 600,30" stroke="#D4AF62" stroke-width="1.8" fill="none"/>
+        <path d="M0,36 Q300,101 600,36" stroke="#8A5A12" stroke-width=".6" fill="none" opacity=".6"/>
         <!-- mango leaves (mirrored) -->
         <use href="#leaf" transform="translate(40,38) rotate(-14) scale(.9)"/>
         <use href="#leaf" transform="translate(80,45) rotate(-14) scale(.9)"/>
@@ -93,7 +94,7 @@
 
       <!-- floral swag for hero and footer -->
       <symbol id="swag" viewBox="0 0 400 50">
-        <path d="M0,8 Q200,50 400,8" stroke="#B8914D" stroke-width="1.2" fill="none"/>
+        <path d="M0,8 Q200,50 400,8" stroke="#D4AF62" stroke-width="1.4" fill="none"/>
         <use href="#marigold" transform="translate(50,17) scale(.4)"/>
         <use href="#marigold" transform="translate(90,23) scale(.42)"/>
         <use href="#marigold" transform="translate(130,26) scale(.44)"/>
@@ -107,28 +108,128 @@
 
       <!-- section ornament: rule with centre marigold -->
       <symbol id="sec-rule" viewBox="0 0 120 20">
-        <path d="M4,10 L48,10" stroke="#B8914D" stroke-width="1"/>
-        <path d="M72,10 L116,10" stroke="#B8914D" stroke-width="1"/>
+        <path d="M4,10 L48,10" stroke="#D4AF62" stroke-width="1"/>
+        <path d="M72,10 L116,10" stroke="#D4AF62" stroke-width="1"/>
         <use href="#marigold" transform="translate(60,10) scale(.2)"/>
       </symbol>
 
       <!-- mandap arch frame behind the monogram -->
       <symbol id="mandap" viewBox="0 0 300 300">
-        <path d="M34,300 L34,130 Q34,18 150,8 Q266,18 266,130 L266,300" stroke="#C9A45F" stroke-width="1.2" fill="none" opacity=".75"/>
-        <path d="M50,300 L50,134 Q50,36 150,26 Q250,36 250,134 L250,300" stroke="#C9A45F" stroke-width=".7" fill="none" opacity=".45"/>
-        <path d="M34,130 Q150,150 266,130" stroke="#C9A45F" stroke-width=".9" fill="none" opacity=".5"/>
+        <path d="M34,300 L34,130 Q34,18 150,8 Q266,18 266,130 L266,300" stroke="#D4AF62" stroke-width="1.4" fill="none" opacity=".85"/>
+        <path d="M50,300 L50,134 Q50,36 150,26 Q250,36 250,134 L250,300" stroke="#D4AF62" stroke-width=".8" fill="none" opacity=".5"/>
+        <path d="M34,130 Q150,150 266,130" stroke="#D4AF62" stroke-width="1" fill="none" opacity=".55"/>
         <use href="#marigold" transform="translate(150,8) scale(.55)"/>
         <use href="#marigold" transform="translate(34,130) scale(.42)"/>
         <use href="#marigold" transform="translate(266,130) scale(.42)"/>
       </symbol>
+
+      <!-- royal Indian arch (horseshoe with scalloped inner arch and finials) -->
+      <symbol id="royal-arch" viewBox="0 0 400 500">
+        <path d="M20,500 L20,220 Q20,40 200,14 Q380,40 380,220 L380,500" stroke="#D4AF62" stroke-width="2.2" fill="none"/>
+        <path d="M40,500 L40,222 Q40,62 200,38 Q360,62 360,222 L360,500" stroke="#8A5A12" stroke-width="1" fill="none" opacity=".8"/>
+        <path d="M58,500 L58,226 Q58,84 200,62 Q342,84 342,226 L342,500" stroke="#D4AF62" stroke-width=".6" fill="none" opacity=".6"/>
+        <!-- scalloped inner arch -->
+        <path d="M70,250 Q90,200 110,250 Q130,200 150,250 Q170,200 200,250 Q230,200 250,250 Q270,200 290,250 Q310,200 330,250" stroke="#D4AF62" stroke-width="1" fill="none" opacity=".7"/>
+        <!-- crown finial -->
+        <path d="M184,12 L200,-4 L216,12 Z" fill="#D4AF62"/>
+        <circle cx="200" cy="-8" r="4" fill="#E0952E"/>
+        <!-- marigold garlands hanging at the springing line -->
+        <use href="#marigold" transform="translate(20,240) scale(.7)"/>
+        <use href="#marigold" transform="translate(380,240) scale(.7)"/>
+        <use href="#marigold" transform="translate(20,320) scale(.55)"/>
+        <use href="#marigold" transform="translate(380,320) scale(.55)"/>
+        <use href="#leaf" transform="translate(30,260) rotate(20) scale(.8)"/>
+        <use href="#leaf" transform="translate(370,260) rotate(-20) scale(.8)"/>
+      </symbol>
+
+      <!-- corner mandala with marigolds (used in four corners) -->
+      <symbol id="corner-mandala" viewBox="0 0 140 140">
+        <path d="M4,4 Q60,4 60,60 Q60,4 4,4 Z" fill="none" stroke="#D4AF62" stroke-width="1"/>
+        <path d="M4,4 L4,60 M4,4 L60,4" stroke="#D4AF62" stroke-width="1.6"/>
+        <path d="M14,14 Q40,14 40,40 Q40,14 14,14" fill="none" stroke="#8A5A12" stroke-width=".8"/>
+        <circle cx="34" cy="34" r="3.5" fill="#D4AF62"/>
+        <use href="#marigold" transform="translate(14,14) scale(.8)"/>
+        <use href="#marigold" transform="translate(54,20) scale(.55)"/>
+        <use href="#marigold" transform="translate(20,54) scale(.55)"/>
+        <use href="#leaf" transform="translate(62,8) rotate(55) scale(.55)"/>
+        <use href="#leaf" transform="translate(8,62) rotate(125) scale(.55)"/>
+        <path d="M70,70 m-6,0 a6,6 0 1,0 12,0 a6,6 0 1,0 -12,0" fill="none" stroke="#D4AF62" stroke-width=".7"/>
+      </symbol>
+
+      <!-- vertical hanging marigold garland for the side edges -->
+      <symbol id="garland" viewBox="0 0 60 400">
+        <path d="M30,0 Q44,80 30,160 Q16,240 30,320 Q40,370 30,400" stroke="#D4AF62" stroke-width="1.4" fill="none"/>
+        <use href="#leaf" transform="translate(30,40) rotate(90) scale(.7)"/>
+        <use href="#leaf" transform="translate(40,120) rotate(-60) scale(.7)"/>
+        <use href="#leaf" transform="translate(20,200) rotate(60) scale(.7)"/>
+        <use href="#leaf" transform="translate(38,280) rotate(-70) scale(.7)"/>
+        <use href="#marigold" transform="translate(30,60) scale(.65)"/>
+        <use href="#marigold" transform="translate(40,100) scale(.5)"/>
+        <use href="#marigold" transform="translate(30,150) scale(.7)"/>
+        <use href="#marigold" transform="translate(18,200) scale(.55)"/>
+        <use href="#marigold" transform="translate(30,250) scale(.7)"/>
+        <use href="#marigold" transform="translate(42,300) scale(.55)"/>
+        <use href="#marigold" transform="translate(30,350) scale(.7)"/>
+        <use href="#bell" class="bell" transform="translate(30,382) scale(.8)"/>
+      </symbol>
+
+      <!-- royal palace skyline for the footer -->
+      <symbol id="palace" viewBox="0 0 600 130">
+        <g fill="#2A0610" stroke="#D4AF62" stroke-width="1.2">
+          <path d="M0,130 L0,88 L40,88 L40,70 L60,70 L60,88 L120,88 L120,60 L160,60 L160,88 L200,88 L200,40 Q230,8 260,40 L260,88 L340,88 L340,40 Q370,8 400,40 L400,88 L440,88 L440,60 L480,60 L480,88 L560,88 L560,70 L600,70 L600,130 Z"/>
+          <path d="M104,58 Q120,36 136,58 Z"/>
+          <path d="M14,70 Q24,52 34,70 Z"/>
+          <path d="M226,40 Q230,10 236,40" fill="#2A0610"/>
+          <path d="M358,40 Q370,10 382,40 Z"/>
+          <path d="M452,60 Q460,44 468,60 Z"/>
+          <path d="M226,40 L230,0 L234,40"/>
+          <path d="M366,40 L370,0 L374,40"/>
+        </g>
+        <path d="M190,88 Q200,60 210,88 Z" fill="#8A3144"/>
+        <path d="M330,88 Q340,60 350,88 Z" fill="#8A3144"/>
+        <path d="M40,130 L40,100 Q48,92 56,100 L56,130 Z" fill="#4E0E1E" stroke="#D4AF62" stroke-width=".8"/>
+        <path d="M280,130 L280,104 Q300,80 320,104 L320,130 Z" fill="#4E0E1E" stroke="#D4AF62" stroke-width=".8"/>
+        <path d="M480,130 L480,100 Q488,92 496,100 L496,130 Z" fill="#4E0E1E" stroke="#D4AF62" stroke-width=".8"/>
+        <circle cx="230" cy="-2" r="3" fill="#E0952E"/>
+        <circle cx="370" cy="-2" r="3" fill="#E0952E"/>
+      </symbol>
+
+      <!-- ornate border tile (gold lattice with marigold dots) -->
+      <symbol id="motif-diamond" viewBox="0 0 40 40">
+        <path d="M20,2 L38,20 L20,38 L2,20 Z" fill="none" stroke="#D4AF62" stroke-width=".9"/>
+        <circle cx="20" cy="20" r="3" fill="#E0952E"/>
+        <circle cx="20" cy="2" r="1.4" fill="#D4AF62"/>
+        <circle cx="38" cy="20" r="1.4" fill="#D4AF62"/>
+        <circle cx="20" cy="38" r="1.4" fill="#D4AF62"/>
+        <circle cx="2" cy="20" r="1.4" fill="#D4AF62"/>
+      </symbol>
     </defs>
   </svg>
+
+  <!-- Royal backdrop layers (fixed behind everything) -->
+  <div class="royal-bg" aria-hidden="true"></div>
+  <div class="royal-glow" aria-hidden="true"></div>
+
+  <!-- Fixed corner mandalas -->
+  <svg class="corner corner-tl deco" viewBox="0 0 140 140" aria-hidden="true"><use href="#corner-mandala"/></svg>
+  <svg class="corner corner-tr deco" viewBox="0 0 140 140" aria-hidden="true"><use href="#corner-mandala"/></svg>
+  <svg class="corner corner-bl deco" viewBox="0 0 140 140" aria-hidden="true"><use href="#corner-mandala"/></svg>
+  <svg class="corner corner-br deco" viewBox="0 0 140 140" aria-hidden="true"><use href="#corner-mandala"/></svg>
+
+  <!-- Fixed side garlands (desktop & tablet) -->
+  <div class="side-garland side-l deco" aria-hidden="true">
+    <svg viewBox="0 0 60 400" preserveAspectRatio="xMidYMin meet"><use href="#garland"/></svg>
+  </div>
+  <div class="side-garland side-r deco" aria-hidden="true">
+    <svg viewBox="0 0 60 400" preserveAspectRatio="xMidYMin meet"><use href="#garland"/></svg>
+  </div>
 
   <!-- Cover: tap to open (also starts the music) -->
   <div id="cover" class="cover" role="button" tabindex="0" aria-label="Open invitation">
     <div class="cover-toran deco" aria-hidden="true">
       <svg viewBox="0 0 600 120" preserveAspectRatio="xMidYMin meet"><use href="#toran-art"/></svg>
     </div>
+    <svg class="cover-arch deco" viewBox="0 0 400 500" aria-hidden="true"><use href="#royal-arch"/></svg>
     <div class="cover-card">
       <div class="seal-row">
         <svg class="diya deco" viewBox="0 0 40 40" aria-hidden="true"><use href="#diya"/></svg>
@@ -151,6 +252,7 @@
 
     <!-- Hero -->
     <section class="hero reveal">
+      <svg class="hero-arch deco" viewBox="0 0 400 500" aria-hidden="true"><use href="#royal-arch"/></svg>
       <p class="shloka">वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ ।<br />निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥</p>
       <div class="mandap-wrap">
         <svg class="mandap deco" viewBox="0 0 300 300" aria-hidden="true"><use href="#mandap"/></svg>
@@ -207,7 +309,7 @@
     </section>
 
     <!-- Venue -->
-    <section class="reveal">
+    <section class="reveal venue-section">
       <div class="sec-orn deco" aria-hidden="true"><svg viewBox="0 0 120 20"><use href="#sec-rule"/></svg></div>
       <h2>The <em>Venue</em></h2>
       <div class="venue">
@@ -239,6 +341,7 @@
         <svg class="diya" viewBox="0 0 40 40"><use href="#diya"/></svg>
         <svg class="diya" viewBox="0 0 40 40"><use href="#diya"/></svg>
       </div>
+      <svg class="palace deco" viewBox="0 0 600 130" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><use href="#palace"/></svg>
     </footer>
   </main>
 
