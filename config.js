@@ -121,7 +121,7 @@ window.WEDDING = {
     "Reception"
   ],
 
-  // --- Theme: "maroon" (burgundy & champagne, default) | "ivory" | "emerald" | "royalblue" ---
+  // --- Theme: "maroon" (royal maroon & antique gold, default) | "ivory" | "emerald" | "royalblue" ---
   theme: "maroon"
 
 };
