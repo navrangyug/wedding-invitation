@@ -81,10 +81,12 @@
     const r = cv.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
     cv.width = r.width * dpr; cv.height = r.height * dpr; ctx.scale(dpr, dpr);
     const g = ctx.createLinearGradient(0, 0, r.width, r.height);
-    g.addColorStop(0, "#A07A3C"); g.addColorStop(0.5, "#D9BC84"); g.addColorStop(1, "#B8914D");
+    g.addColorStop(0, "#8A6226"); g.addColorStop(0.5, "#E6C98A"); g.addColorStop(1, "#A9803C");
     ctx.fillStyle = g; ctx.fillRect(0, 0, r.width, r.height);
     ctx.strokeStyle = "rgba(255,255,255,.18)"; ctx.lineWidth = 6;
     for (let x = -r.height; x < r.width; x += 22) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x + r.height, r.height); ctx.stroke(); }
+    ctx.strokeStyle = "rgba(74,14,30,.35)"; ctx.lineWidth = 1;
+    ctx.strokeRect(10, 10, r.width - 20, r.height - 20);
     ctx.fillStyle = "#4E0E1E"; ctx.font = "600 15px Montserrat, sans-serif"; ctx.textAlign = "center";
     ctx.fillText("SCRATCH HERE", r.width / 2, r.height / 2 + 6);
     ctx.globalCompositeOperation = "destination-out";
@@ -117,7 +119,7 @@
     tick(); setInterval(tick, 1000);
   }
 
-  // ---------- petals ----------
+  // ---------- petals (marigold petals falling) ----------
   const petals = document.querySelector(".petals");
   function petal() {
     const p = document.createElement("div");
