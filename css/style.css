@@ -890,3 +890,11 @@ footer .created-by span {
     font-size: 13px !important;
   }
 }
+/* Clear Initial Letters in Header */
+.monogram .mono-l,
+.seal #seal-initials {
+  font-family: "Cinzel", Georgia, serif !important;
+  font-weight: 600;
+  font-style: normal;
+  letter-spacing: 2px;
+}
