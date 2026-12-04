@@ -890,11 +890,15 @@ footer .created-by span {
     font-size: 13px !important;
   }
 }
-/* Clear Initial Letters in Header */
-.monogram .mono-l,
-.seal #seal-initials {
-  font-family: "Cinzel", Georgia, serif !important;
-  font-weight: 600;
-  font-style: normal;
-  letter-spacing: 2px;
+.seal #seal-initials,
+.monogram .mono-l {
+  text-transform: lowercase;
+}
+
+.cover-names,
+.names {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: -1px;
 }
