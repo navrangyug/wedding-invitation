@@ -110,7 +110,7 @@ window.WEDDING = {
   music: "music/wedding-song.mp3",
 
   // --- RSVP ---
-  rsvpWhatsApp: "919999999999",
+  rsvpWhatsApp: "8149235667",
 
   rsvpEvents: [
     "Engagement",
