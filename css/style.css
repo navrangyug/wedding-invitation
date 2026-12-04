@@ -922,3 +922,32 @@ footer .created-by span {
     font-size: 100px !important;
     line-height: 1.2;
 }
+/* Main names – elegant thin lettering */
+.cover-names,
+.names {
+    font-family: 'Cormorant Garamond', serif !important;
+    font-style: italic !important;
+    font-weight: 400 !important;
+    font-size: clamp(64px, 15vw, 92px) !important;
+    line-height: 1.2 !important;
+    letter-spacing: -0.02em !important;
+    transform: none !important;
+}
+
+/* Circle initials – larger lowercase */
+.seal #seal-initials {
+    font-family: 'Cormorant Garamond', serif !important;
+    font-size: 76px !important;
+    font-weight: 500 !important;
+    font-style: italic !important;
+    text-transform: lowercase !important;
+}
+
+/* Footer initials – lowercase */
+#footer-names {
+    font-family: 'Cormorant Garamond', serif !important;
+    font-size: 100px !important;
+    font-weight: 400 !important;
+    font-style: italic !important;
+    text-transform: lowercase !important;
+}
