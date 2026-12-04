@@ -820,73 +820,73 @@ body.theme-emerald, body.theme-royalblue { background: linear-gradient(180deg, v
   .side-garland.side-l { left: 28px; }
   .side-garland.side-r { right: 28px; }
 }
-/* ===== NAVRANGYUG SOCIAL FOOTER ===== */
+/* ===== PREMIUM NAVRANGYUG FOOTER ===== */
 
-.navrangyug-footer {
+footer .navrangyug-footer {
   width: 100%;
   text-align: center;
   padding: 25px 10px 35px;
+  font-family: Georgia, serif !important;
   box-sizing: border-box;
-  position: relative;
-  z-index: 5;
 }
 
-.social-heading {
-  color: #e8c77e;
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 4px;
-  margin-bottom: 22px;
+footer .social-heading {
+  color: #e8c77e !important;
+  font-family: Georgia, serif !important;
+  font-size: 15px !important;
+  font-weight: normal !important;
+  letter-spacing: 5px !important;
+  margin-bottom: 22px !important;
 }
 
-.social-links {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 25px;
+footer .social-links {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  gap: 30px !important;
   flex-wrap: wrap;
 }
 
-.social-links a {
-  color: #f5dfad;
-  text-decoration: none;
-  font-size: 13px;
-  letter-spacing: 1px;
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  transition: color 0.3s ease;
+footer .social-links a {
+  color: #e8c77e !important;
+  text-decoration: none !important;
+  font-family: Georgia, serif !important;
+  font-size: 15px !important;
+  letter-spacing: 1px !important;
+  border-bottom: 1px solid rgba(232,199,126,0.5);
+  padding-bottom: 5px;
+  transition: all 0.3s ease;
 }
 
-.social-links a:hover {
-  color: #ffffff;
+footer .social-links a:hover {
+  color: #fff0c9 !important;
 }
 
-.created-by {
-  margin-top: 25px;
-  color: #d9c6a0;
-  font-size: 11px;
-  letter-spacing: 2px;
+footer .social-icon {
+  color: #e8c77e !important;
+  font-size: 20px !important;
 }
 
-.created-by span {
-  color: #e8c77e;
-  font-weight: 700;
-  letter-spacing: 2px;
+footer .created-by {
+  margin-top: 30px !important;
+  color: #d9c6a0 !important;
+  font-family: Georgia, serif !important;
+  font-size: 13px !important;
+  letter-spacing: 2px !important;
 }
 
-/* Mobile Responsive */
+footer .created-by span {
+  color: #e8c77e !important;
+  font-weight: bold !important;
+  letter-spacing: 2px !important;
+}
 
 @media (max-width: 480px) {
-  .navrangyug-footer {
-    padding: 20px 8px 30px;
+  footer .social-links {
+    gap: 20px !important;
   }
 
-  .social-links {
-    gap: 18px;
-  }
-
-  .social-links a {
-    font-size: 12px;
+  footer .social-links a {
+    font-size: 13px !important;
   }
 }
