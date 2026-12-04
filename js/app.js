@@ -4,7 +4,7 @@
   const $ = (id) => document.getElementById(id);
   const ICONS = { haldi: "🌼", mehndi: "🌿", sangeet: "🎶", cocktail: "🥂", wedding: "🪔", reception: "✨", puja: "🙏" };
   const fmtDate = (s, opts) => new Date(s).toLocaleString("en-IN", opts);
-  const initials = (W.groom[0] + W.bride[0]).toLowerCase();
+  const initials = W.groom[0] + W.bride[0];
 
   document.body.classList.add("theme-" + (W.theme || "maroon"), "locked");
   document.title = `${W.groom} & ${W.bride} · Wedding Invitation`;
